@@ -20,21 +20,30 @@ class StudentDetailViewModel(val repository: StudentRepository) : ViewModel() {
     private val _student = MutableStateFlow<StudentDetails?>(null)
     val student: StateFlow<StudentDetails?> = _student.asStateFlow()
 
+    private val _draft = MutableStateFlow(StudentDetails(firstName = "", lastName = "", dateOfBirth = ""))
+    val draft: StateFlow<StudentDetails> = _draft.asStateFlow()
+
     fun loadStudentDetails(studentId: String) {
         viewModelScope.launch {
             _loadState.value = LoadState.Loading
             try {
                 val result = repository.getStudentDetails(studentId)
 
-                if (result != null)
+                if (result != null) {
                     _loadState.value = LoadState.Success
-                else
+                    _draft.value = result
+                } else
                     _loadState.value = LoadState.NotFound
                 _student.value = result
+
             } catch (e: Exception) {
                 _loadState.value = LoadState.Error("Error loading student: ${e.message}")
             }
         }
+    }
+
+    fun updateDraft(transform: (StudentDetails) -> StudentDetails) {
+        _draft.value = transform(_draft.value)
     }
 }
 
