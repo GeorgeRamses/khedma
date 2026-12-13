@@ -4,12 +4,15 @@ import com.georgeramsis.khedma.khedma.data.model.AbsenceRecord
 import com.georgeramsis.khedma.khedma.data.model.Activity
 import com.georgeramsis.khedma.khedma.data.model.ClassAndStageName
 import com.georgeramsis.khedma.khedma.data.model.ClassIdParam
+import com.georgeramsis.khedma.khedma.data.model.CreateStudentParams
 import com.georgeramsis.khedma.khedma.data.model.ServantPermission
 import com.georgeramsis.khedma.khedma.data.model.StageNameResult
 import com.georgeramsis.khedma.khedma.data.model.Student
 import com.georgeramsis.khedma.khedma.data.model.StudentDetails
 import com.georgeramsis.khedma.khedma.data.model.StudentIDParam
+import com.georgeramsis.khedma.khedma.data.model.StudentUpdatePayload
 import io.github.jan.supabase.SupabaseClient
+import io.github.jan.supabase.postgrest.from
 import io.github.jan.supabase.postgrest.postgrest
 import io.github.jan.supabase.postgrest.query.Columns
 import io.github.jan.supabase.postgrest.rpc
@@ -19,6 +22,7 @@ import kotlinx.datetime.toLocalDateTime
 import kotlin.time.Clock
 
 class StudentRepository(private val client: SupabaseClient) {
+
     suspend fun getStudentById(id: String): Student? {
         return client.postgrest["students"].select() {
             filter { eq("id", id) }
@@ -104,6 +108,18 @@ class StudentRepository(private val client: SupabaseClient) {
         return client.postgrest["activities"].select {
             filter { gte("date", today) }
         }.decodeList<Activity>()
+    }
+
+    suspend fun createStudent(payload: CreateStudentParams): String {
+        return client.postgrest.rpc("create_student", payload)
+            .decodeSingle()
+    }
+
+    suspend fun updateStudent(studentId: String, payload: StudentUpdatePayload): Student {
+        return client.from("students").update(payload) {
+            select()
+            filter { eq("id", studentId) }
+        }.decodeSingle<Student>()
     }
 }
 

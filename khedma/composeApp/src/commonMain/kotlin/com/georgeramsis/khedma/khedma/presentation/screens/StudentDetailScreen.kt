@@ -89,7 +89,6 @@ fun StudentDetailsScreen(
                     }
 
                     LoadState.Loading -> {
-                        // LoadHeader("Name", "")
                         CircularProgressIndicator()
                     }
 
@@ -107,9 +106,7 @@ fun StudentDetailsScreen(
                     }
 
                     LoadState.Success -> {
-
                         //------------------load Student Details--------------------------------------------
-
                         LoadDetails(
                             studentDetails, currantMode = currantMode
                         )
@@ -208,7 +205,7 @@ fun LoadHeader(
     onFirstNameChange: (String) -> Unit,
     onLastNameChange: (String) -> Unit
 ) {
-    if (currantMode == CurrantMode.Add || currantMode== CurrantMode.Edit) {
+    if (currantMode == CurrantMode.Add || currantMode == CurrantMode.Edit) {
         Row(modifier = Modifier.fillMaxWidth().padding(17.dp), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
             TextField(
                 value = firstName,
@@ -226,13 +223,13 @@ fun LoadHeader(
 
     } else {
         val color = getAvatarColor(firstName.hashCode())
-        val firstLitter = firstName[0]
+        val firstLitter = if (firstName.isNotEmpty()) firstName[0].toString() else "?"
         Box(
             modifier = Modifier.size(150.dp).background(color = color, shape = RoundedCornerShape(100)),
             contentAlignment = Alignment.Center
         ) {
 
-            Text(firstLitter.toString(), fontSize = 50.sp)
+            Text(firstLitter, fontSize = 50.sp)
         }
         Spacer(Modifier.height(10.dp))
 

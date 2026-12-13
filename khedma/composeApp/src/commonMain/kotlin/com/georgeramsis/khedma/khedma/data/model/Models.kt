@@ -40,6 +40,16 @@ data class Student(
     @SerialName("created_at") val createdAt: String? = null,
     @SerialName("updated_at") val updatedAt: String? = null
 )
+@Serializable
+data class StudentUpdatePayload(
+    @SerialName("first_name") val firstName: String,
+    @SerialName("last_name") val lastName: String,
+    @SerialName("date_of_birth") val dateOfBirth: String,
+    val phone: String? = null,
+    @SerialName("parent_email") val parentEmail: String? = null,
+    val address: String? = null,
+    val notes: String? = null,
+)
 
 // -------student details------------------------------------------------
 @Serializable
@@ -292,7 +302,20 @@ data class ClassAndStageName(
 data class StudentIDParam(
     @SerialName("p_student_id") val studentId: String
 )
-
+@Serializable
+data class CreateStudentParams(
+    @SerialName("p_firstname") val firstName: String,
+    @SerialName("p_lastname") val lastName: String,
+    @SerialName("p_dateofbirth") val dateOfBirth: String,
+    @SerialName("p_stageid") val stageId: String,
+    @SerialName("p_classid") val classId: String,
+    @SerialName("p_phone") val phone: String?,
+    @SerialName("p_mail") val mail: String?,
+    @SerialName("p_address") val address: String?,
+    @SerialName("p_notes") val notes: String?,
+    @SerialName("p_isactive") val isActive: Boolean,
+    @SerialName("p_createdby") val createdBy: String
+)
 @Serializable
 data class ClassIdParam(
     @SerialName("class_id") val classId: String
